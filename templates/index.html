@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Autómatas – APE 002</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="site-header">
+        <div class="header-inner">
+            <h1 class="site-title">Autómatas<span class="accent">&</span>Lenguajes</h1>
+        </div>
+        <div class="header-grid-deco" aria-hidden="true"></div>
+    </header>
+
+    <!-- NAV TABS -->
+    <nav class="tab-nav" id="tabNav">
+        <button class="tab-btn active" data-tab="gen">1. Generar Cadenas</button>
+        <button class="tab-btn" data-tab="per">2. Pertenencia</button>
+        <button class="tab-btn" data-tab="uni">3. Unión</button>
+        <button class="tab-btn" data-tab="con">4. Concatenación</button>
+        <button class="tab-btn" data-tab="kstar">5. Kleene ★</button>
+        <button class="tab-btn" data-tab="kplus">6. Kleene ⁺</button>
+        <button class="tab-btn" data-tab="crec">7. Crecimiento</button>
+    </nav>
+
+    <main class="main-content">
+
+        <!-- ── 1. GENERACIÓN DE CADENAS ── -->
+        <section class="panel active" id="tab-gen">
+            <div class="panel-header">
+                <span class="panel-num">01</span>
+                <div>
+                    <h2>Generación de Cadenas</h2>
+                    <p class="panel-desc">Genera todas las cadenas sobre Σ hasta longitud <em>n</em></p>
+                </div>
+            </div>
+            <div class="form-grid">
+                <div class="field">
+                    <label>Alfabeto Σ <span class="hint">(ej: ab o 0,1)</span></label>
+                    <input type="text" id="gen-alfabeto" placeholder="ab" value="ab">
+                </div>
+                <div class="field">
+                    <label>Longitud máxima <span class="hint">(1–5)</span></label>
+                    <input type="number" id="gen-maxlen" min="1" max="5" value="2">
+                </div>
+            </div>
+            <button class="btn-run" onclick="runGenerarCadenas()">Ejecutar algoritmo</button>
+            <div class="result-box" id="gen-result"></div>
+        </section>
+
+        <!-- ── 2. PERTENENCIA ── -->
+        <section class="panel" id="tab-per">
+            <div class="panel-header">
+                <span class="panel-num">02</span>
+                <div>
+                    <h2>Pertenencia</h2>
+                    <p class="panel-desc">Verifica si una cadena pertenece a un lenguaje</p>
+                </div>
+            </div>
+            <div class="form-grid">
+                <div class="field">
+                    <label>Cadena a buscar</label>
+                    <input type="text" id="per-cadena" placeholder="ab" value="ab">
+                </div>
+                <div class="field">
+                    <label>Lenguaje L <span class="hint">(separado por comas)</span></label>
+                    <input type="text" id="per-lenguaje" placeholder="a, ab, b, ba" value="a, ab, b, ba">
+                </div>
+            </div>
+            <button class="btn-run" onclick="runPertenencia()">Ejecutar algoritmo</button>
+            <div class="result-box" id="per-result"></div>
+        </section>
+
+        <!-- ── 3. UNIÓN ── -->
+        <section class="panel" id="tab-uni">
+            <div class="panel-header">
+                <span class="panel-num">03</span>
+                <div>
+                    <h2>Unión de Lenguajes</h2>
+                    <p class="panel-desc">L1 ∪ L2 — une dos lenguajes sin repetir elementos</p>
+                </div>
+            </div>
+            <div class="form-grid">
+                <div class="field">
+                    <label>Lenguaje L1 <span class="hint">(separado por comas)</span></label>
+                    <input type="text" id="uni-L1" placeholder="a, ab" value="a, ab">
+                </div>
+                <div class="field">
+                    <label>Lenguaje L2 <span class="hint">(separado por comas)</span></label>
+                    <input type="text" id="uni-L2" placeholder="b, ab, ba" value="b, ab, ba">
+                </div>
+            </div>
+            <button class="btn-run" onclick="runUnion()">Ejecutar algoritmo</button>
+            <div class="result-box" id="uni-result"></div>
+        </section>
+
+        <!-- ── 4. CONCATENACIÓN ── -->
+        <section class="panel" id="tab-con">
+            <div class="panel-header">
+                <span class="panel-num">04</span>
+                <div>
+                    <h2>Concatenación</h2>
+                    <p class="panel-desc">L1 · L2 — construye combinaciones entre dos lenguajes</p>
+                </div>
+            </div>
+            <div class="form-grid">
+                <div class="field">
+                    <label>Lenguaje L1 <span class="hint">(separado por comas)</span></label>
+                    <input type="text" id="con-L1" placeholder="a, b" value="a, b">
+                </div>
+                <div class="field">
+                    <label>Lenguaje L2 <span class="hint">(separado por comas)</span></label>
+                    <input type="text" id="con-L2" placeholder="0, 1" value="0, 1">
+                </div>
+            </div>
+            <button class="btn-run" onclick="runConcatenacion()">Ejecutar algoritmo</button>
+            <div class="result-box" id="con-result"></div>
+        </section>
+
+        <!-- ── 5. KLEENE STAR ── -->
+        <section class="panel" id="tab-kstar">
+            <div class="panel-header">
+                <span class="panel-num">05</span>
+                <div>
+                    <h2>Clausura de Kleene L*</h2>
+                    <p class="panel-desc">Construye L* — cero o más repeticiones (incluye ε)</p>
+                </div>
+            </div>
+            <div class="form-grid">
+                <div class="field">
+                    <label>Lenguaje L <span class="hint">(separado por comas)</span></label>
+                    <input type="text" id="kstar-L" placeholder="a, b" value="a, b">
+                </div>
+                <div class="field">
+                    <label>Iteraciones máx. <span class="hint">(1–5)</span></label>
+                    <input type="number" id="kstar-iter" min="1" max="5" value="3">
+                </div>
+            </div>
+            <button class="btn-run" onclick="runKleeneStar()">Ejecutar algoritmo</button>
+            <div class="result-box" id="kstar-result"></div>
+        </section>
+
+        <!-- ── 6. KLEENE PLUS ── -->
+        <section class="panel" id="tab-kplus">
+            <div class="panel-header">
+                <span class="panel-num">06</span>
+                <div>
+                    <h2>Kleene Plus L⁺</h2>
+                    <p class="panel-desc">Construye L⁺ — una o más repeticiones (sin ε)</p>
+                </div>
+            </div>
+            <div class="form-grid">
+                <div class="field">
+                    <label>Lenguaje L <span class="hint">(separado por comas)</span></label>
+                    <input type="text" id="kplus-L" placeholder="a, b" value="a, b">
+                </div>
+                <div class="field">
+                    <label>Iteraciones máx. <span class="hint">(1–5)</span></label>
+                    <input type="number" id="kplus-iter" min="1" max="5" value="3">
+                </div>
+            </div>
+            <button class="btn-run" onclick="runKleenePlus()">Ejecutar algoritmo</button>
+            <div class="result-box" id="kplus-result"></div>
+        </section>
+
+        <!-- ── 7. CRECIMIENTO ── -->
+        <section class="panel" id="tab-crec">
+            <div class="panel-header">
+                <span class="panel-num">07</span>
+                <div>
+                    <h2>Crecimiento del Lenguaje</h2>
+                    <p class="panel-desc">Analiza cuántas cadenas se generan por iteración de L*</p>
+                </div>
+            </div>
+            <div class="form-grid single">
+                <div class="field">
+                    <label>Lenguaje L <span class="hint">(separado por comas)</span></label>
+                    <input type="text" id="crec-L" placeholder="a, b" value="a, b">
+                </div>
+            </div>
+            <button class="btn-run" onclick="runCrecimiento()">Ejecutar algoritmo</button>
+            <div class="result-box" id="crec-result"></div>
+            <canvas id="crec-chart" style="display:none; margin-top:2rem; max-height:280px;"></canvas>
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <p>Teoría de Autómatas y Computabilidad Avanzada · 6to Ciclo · UNL 2026</p>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+    <script src="/static/js/main.js"></script>
+</body>
+
+</html>
